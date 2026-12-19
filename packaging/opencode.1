@@ -1,0 +1,91 @@
+.TH OPENCODE 1 "2026-12-19" "opencode 2.5.1" "User Commands"
+.SH NAME
+opencode \- AI coding agent for the terminal
+.SH SYNOPSIS
+.B opencode
+ [\fIFLAGS\fR] [\fICOMMAND\fR] [\fIDIRECTORY\fR]
+.SH DESCRIPTION
+.B opencode
+is an open source coding agent with a terminal user interface. It starts a
+background service on first run and attaches a full\-screen terminal UI.
+.PP
+This build is the Arch Linux loong64 port of opencode, repackaged for
+Deepin 25 (loongarch64). Because the binary is linked against ICU 78 while
+Deepin 25 ships ICU 74, the launcher \fB/usr/bin/opencode\fR prepends the
+bundled ICU runtime in \fB/usr/lib/opencode/icu\fR to
+.BR LD_LIBRARY_PATH .
+.SH COMMANDS
+A selection of the most useful commands; run \fBopencode \-\-help\fR for the
+full list.
+.TP
+.B run
+Run opencode non\-interactively with a message.
+.TP
+.B serve
+Start the HTTP API and web server.
+.TP
+.B service
+Manage the background service.
+.TP
+.B reload
+Reload the configuration.
+.TP
+.B session , auth , mcp , plugin , models , stats
+Manage sessions, credentials, MCP servers, plugins; list models; show usage.
+.SH FLAGS
+.TP
+.BR \-\-help ", " \-h
+Show help information.
+.TP
+.BR \-\-version ", " \-v
+Show version information.
+.TP
+.BR \-\-continue ", " \-c
+Continue the last session.
+.TP
+.BR \-\-session ", " \-s " " \fIID
+Continue a session, or create it if it does not exist.
+.TP
+.BR \-\-prompt ", " \-p " " \fIPROMPT
+Prompt to use.
+.TP
+.B \-\-standalone
+Run with a private server instead of the background service.
+.TP
+.B \-\-print\-logs
+Print logs to stderr (server logs require \-\-\fBstandalone\fR).
+.TP
+.B \-\-auto
+Auto\-approve permissions that are not explicitly denied.
+.SH FILES
+.TP
+.I ~/.config/opencode
+User configuration.
+.TP
+.I ~/.local/share/opencode
+Session database and logs (\fIlog/opencode.log\fR).
+.SH NOTES
+.TP
+.B Configuration watching
+The embedded file watcher module cannot be loaded on Deepin 25, so changes
+under \fI~/.config/opencode\fR are not picked up automatically. Run
+.B "opencode reload"
+or restart opencode to apply them.
+.TP
+.B "Do not use opencode upgrade"
+It downloads the official release, which has no loongarch64 build, and
+would replace this package\(as files. Install newer versions of this
+package with \fBdpkg \-i\fR instead.
+.TP
+.B ripgrep
+Code search uses \fBrg\fR from the \fIripgrep\fR package. Without it, opencode
+tries to download ripgrep from GitHub, which has no loongarch64 build, and
+the search tools fail.
+.TP
+.B PTY support
+Features that require a pseudo\-terminal are unavailable in this build.
+.SH "SEE ALSO"
+Project home page: \fBhttps://opencode.ai\fR
+LoongArch patches: \fBhttps://github.com/lcpu\-club/loongarch\-packages\fR
+.SH "FILES"
+/usr/share/doc/opencode/README.Debian

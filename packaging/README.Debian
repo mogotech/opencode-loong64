@@ -1,0 +1,61 @@
+opencode for Deepin 25 (loong64) — 说明
+========================================
+
+本包是什么
+----------
+opencode v2.5.1，loongarch64 (loong64) 架构，面向 Deepin 25。
+内容来自 Arch Linux loong64 社区的预编译包，并补充了 Deepin 25 所需的 ICU 78 运行库。
+
+为什么自带 ICU 78
+-----------------
+Arch loong64 的 opencode (bun 1.4.3 构建) 链接的是 ICU 78，而 Deepin 25 自带 ICU 74。
+Arch 的 ICU 78 包又依赖 GCC 14 的 libstdc++ (CXXABI_1.3.15)，Deepin 25 的 libstdc++
+(GCC 13.2) 无法加载。因此本包在 /usr/lib/opencode/icu/ 内自带 ICU 78.3 运行库，
+由启动脚本 /usr/bin/opencode 通过 LD_LIBRARY_PATH 加载。系统自带的 ICU 74 不受影响。
+
+文件布局
+--------
+  /usr/bin/opencode                        启动脚本
+  /usr/lib/opencode/opencode-bin           主程序
+  /usr/lib/opencode/libopentui.so          终端界面渲染库
+  /usr/lib/opencode/icu/                   ICU 78 运行库
+
+依赖
+----
+  libc6, libffi8, libstdc++6, libgcc-s1    系统库
+  ripgrep                                  代码搜索 (见下)
+  tar, curl                                opencode 调用的外部工具
+
+已知限制
+--------
+1. 配置目录监听
+   日志 (~/.local/share/opencode/log/opencode.log) 中会出现
+   "watcher backend not supported"。原因是主程序内嵌的文件监听模块
+   (@parcel/watcher) 由 GCC 14 以上的工具链编译，在 Deepin 25 上无法加载。
+   影响：修改 ~/.config/opencode/ 下的配置后不会自动重新加载，
+   运行 "opencode reload" 或重启 opencode 即可生效。
+   对 AGENTS.md、skill 等单个文件的监听不受影响。
+
+2. 不要使用 "opencode upgrade"
+   它会下载官方发布版，而官方没有 loong64 构建。界面提示有新版本时请忽略，
+   升级请安装本项目发布的新版 deb。
+
+3. ripgrep 必须来自系统包
+   找不到 rg 时，opencode 会尝试从 GitHub 下载 ripgrep，那里没有 loong64 版本，
+   代码搜索工具会失败。本包已声明对 ripgrep 的依赖，正常安装即可。
+
+4. PTY 相关功能不可用
+   loong64 架构没有对应的 librust_pty，需要伪终端的功能会报错。
+   这是 Arch loong64 构建本身的限制。
+
+5. 自带的 ICU 只包含主程序所需的三个运行库，不包含 ICU 工具和头文件。
+
+系统要求
+--------
+  Deepin 25 (loong64)，glibc >= 2.36。
+  磁盘空间约 250 MB。
+
+安装与卸载
+----------
+  sudo apt install ./opencode_2.5.1-deepin1_loong64.deb
+  sudo apt remove opencode

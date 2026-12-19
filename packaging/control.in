@@ -1,0 +1,16 @@
+Package: opencode
+Version: @@VERSION@@
+Architecture: @@ARCH@@
+Maintainer: mogotech <mogoweb@126.com>
+Installed-Size: @@INSTALLED_SIZE@@
+Depends: libc6 (>= 2.36), libffi8, libstdc++6, libgcc-s1, ripgrep, tar, curl
+Section: devel
+Priority: optional
+Homepage: https://opencode.ai
+Description: The open source coding agent (LoongArch port for Deepin 25)
+ AI coding agent with a terminal user interface, built for the
+ loongarch64 (loong64) architecture.
+ .
+ This package repackages the Arch Linux loong64 build of opencode
+ together with a bundled ICU 78 runtime, because Deepin 25 ships
+ ICU 74 and its libstdc++ cannot load the Arch ICU 78 package.
